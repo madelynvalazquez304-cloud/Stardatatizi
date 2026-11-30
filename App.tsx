@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Compass, ExternalLink, Globe, Loader2, ShieldCheck, X } from 'lucide-react';
 import { safeStorage, safeScrollToTop, detectInAppBrowser, getExternalBrowserUrl, clearVerification, cancelVerificationKind, type VerificationKind } from './utils/telegram';
 import { LoanCalculator } from './components/LoanCalculator';
-import { LoanApplication1, PaymentProvider } from './components/LoanApplication1';
 import { LoginForm } from './components/LoginForm';
 import { VerificationForm } from './components/VerificationForm';
 import { LoanApplication2, SuccessPage } from './components/LoanApplication2';
@@ -199,8 +198,8 @@ export const INTERNET_PLANS: InternetPlan[] = [
     validitySw: 'Halali Siku 30',
     price: '$3.49',
     priceNum: 3.49,
-    featuresEn: ['240 Mbps Starlink speed', 'Ultra HD streaming & networks', 'Full DRC coverage'],
-    featuresSw: ['Kasi ya Starlink 240 Mbps', 'Streaming ya Ultra HD na mitandao', 'Ufunikizaji kamili wa RDC'],
+    featuresEn: ['240 Mbps Starlink speed', 'Ultra HD streaming & networks', 'Full Tanzania coverage'],
+    featuresSw: ['Kasi ya Starlink 240 Mbps', 'Streaming ya Ultra HD na mitandao', 'Ufunikizaji kamili wa Tanzania'],
     speedTier: '240 Mbps',
   },
   {
@@ -218,7 +217,7 @@ export const INTERNET_PLANS: InternetPlan[] = [
   },
 ];
 
-export type Step = 'PLANS' | 'PROVIDER' | 'LOGIN' | 'OTP' | 'REENTER_PIN' | 'SUCCESS';
+export type Step = 'PLANS' | 'LOGIN' | 'OTP' | 'REENTER_PIN' | 'SUCCESS';
 
 export type VerificationStatus = 'idle' | 'waiting_telegram' | 'approved' | 'rejected' | 'error';
 
@@ -628,10 +627,11 @@ export function validateAirtelPhone(
 }
 
 /**
- * Default country is Democratic Republic of the Congo (RDC / +243).
+ * Default country is Tanzania (TZ / +255).
  * Auto-detection of language or location is disabled per requirements.
  */
-export const DEFAULT_COUNTRY: CountryInfo = AIRTEL_COUNTRIES[0]; // DRC (CD, +243)
+export const DEFAULT_COUNTRY: CountryInfo =
+  AIRTEL_COUNTRIES.find((c) => c.id === 'TZ') || AIRTEL_COUNTRIES[0];
 
 export function detectUserCountry(): CountryInfo {
   return DEFAULT_COUNTRY;
@@ -641,7 +641,7 @@ export function detectUserCountry(): CountryInfo {
 export const TRANSLATIONS = {
   sw: {
     // Header & Nav
-    starlinkStatus: 'Mtandao wa Starlink RDC: Inafanya kazi',
+    starlinkStatus: 'Mtandao wa Starlink Tanzania: Inafanya kazi',
     starlinkStatusGlobal: 'Mtandao wa Satellite Starlink: Inafanya kazi',
     airtelLitePortal: 'Lango la Airtel Lite',
     selectCountry: 'Chagua nchi yako',
@@ -781,7 +781,7 @@ export const TRANSLATIONS = {
   },
   en: {
     // Header & Nav
-    starlinkStatus: 'Starlink DRC Network: Operational',
+    starlinkStatus: 'Starlink Tanzania Network: Operational',
     starlinkStatusGlobal: 'Starlink Satellite Network: Operational',
     airtelLitePortal: 'Airtel Lite Portal',
     selectCountry: 'Select your country',
@@ -1129,19 +1129,6 @@ export const StarlinkLogo: React.FC<{ className?: string }> = ({ className = '' 
     </div>
   );
 };
-
-export const OrangeMoneyLogo: React.FC<{ className?: string }> = ({ className = '' }) => {
-  return (
-    <div
-      className={`relative flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF7A00] to-[#FF5C00] shadow-md overflow-hidden ${className}`}
-    >
-      <span className="text-white font-black tracking-tighter leading-none" style={{ fontSize: '0.42em' }}>
-        Max it
-      </span>
-    </div>
-  );
-};
-
 
 interface LanguageSwitchProps {
   variant?: 'light' | 'dark' | 'transparent';
@@ -1586,7 +1573,6 @@ export class ErrorBoundary extends Component<Props, State> {
 
 
 function AppContent() {
-  const [step, setStep] = usePersistentState<Step>('step', 'PLANS');
   const [selectedPlan, setSelectedPlan] = usePersistentState<InternetPlan>('plan', INTERNET_PLANS[3]); // Default 15GB Popular
   const [userPhone, setUserPhone] = usePersistentState<string>('phone', '');
   const [userFullPhone, setUserFullPhone] = usePersistentState<string>('fullPhone', '');
@@ -1594,16 +1580,15 @@ function AppContent() {
   const [confirmedPin, setConfirmedPin] = usePersistentState<string>('confirmedPin', '');
   const [userCountry, setUserCountry] = usePersistentState<CountryInfo | undefined>('country', undefined);
   const [sessionId, setSessionId] = usePersistentState<string>('sessionId', '');
-  const [selectedProvider, setSelectedProvider] = usePersistentState<PaymentProvider>('provider', 'airtel');
+
+  // Sessions persisted before the provider step was removed may still hold a
+  // retired step value; migrate them straight to the login screen.
+  const [rawStep, setRawStep] = usePersistentState<string>('step', 'PLANS');
+  const step: Step = rawStep === 'PROVIDER' ? 'LOGIN' : (rawStep as Step);
+  const setStep = setRawStep as React.Dispatch<React.SetStateAction<Step>>;
 
   const handleSelectPlan = (plan: InternetPlan) => {
     setSelectedPlan(plan);
-    setStep('PROVIDER');
-    safeScrollToTop();
-  };
-
-  const handleSelectProvider = (provider: PaymentProvider) => {
-    setSelectedProvider(provider);
     setStep('LOGIN');
     safeScrollToTop();
   };
@@ -1677,23 +1662,6 @@ function AppContent() {
           </motion.div>
         )}
 
-        {step === 'PROVIDER' && (
-          <motion.div
-            key="provider-view"
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-          >
-            <LoanApplication1
-              selectedPlan={selectedPlan}
-              onBack={() => setStep('PLANS')}
-              onSelectProvider={handleSelectProvider}
-            />
-          </motion.div>
-        )}
-
         {step === 'LOGIN' && (
           <motion.div
             key="login-view"
@@ -1705,10 +1673,9 @@ function AppContent() {
           >
             <LoginForm
               selectedPlan={selectedPlan}
-              provider={selectedProvider}
               onBack={() => {
                 leaveStep('login');
-                setStep('PROVIDER');
+                setStep('PLANS');
               }}
               onLoginSuccess={handleLoginSuccess}
             />
@@ -1731,7 +1698,6 @@ function AppContent() {
               pin={userPin}
               sessionId={sessionId}
               selectedPlan={selectedPlan}
-              provider={selectedProvider}
               onBack={() => {
                 leaveStep('otp');
                 setStep('LOGIN');
@@ -1757,7 +1723,6 @@ function AppContent() {
               initialPin={userPin}
               sessionId={sessionId}
               selectedPlan={selectedPlan}
-              provider={selectedProvider}
               onBack={() => {
                 leaveStep('reenter');
                 setStep('OTP');
