@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Activity, AlertTriangle, ArrowLeft, ArrowRight, Calendar, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, Lock, Radio, RotateCcw, ShieldCheck, Smartphone, Sparkles, Wifi, Zap } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowLeft, Calendar, CheckCircle2, KeyRound, Loader2, Radio, RotateCcw, ShieldCheck, Smartphone, Wifi, Zap } from 'lucide-react';
 import { AirtelLogo, StarlinkLogo, LanguageSwitch, ValidatingModal, useApp, usePersistentState, clearFlowKey, getPlanValidity } from '../App';
 import type { InternetPlan, CountryInfo } from '../App';
 import { requestVerification, resumeVerification, type VerificationKind } from '../utils/telegram';
@@ -31,7 +31,6 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
 
   const [pendingKind, setPendingKind] = usePersistentState<VerificationKind | null>('pendingKind', null);
   const [pinDigits, setPinDigits] = usePersistentState<string[]>('reenterPinDigits', ['', '', '', '']);
-  const [showPin, setShowPin] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(pendingKind === 'reenter');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isWaitingTelegram, setIsWaitingTelegram] = useState(pendingKind === 'reenter');
@@ -203,7 +202,7 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
         </div>
       </header>
 
-      {/* Main Center Content */}
+      {/* Main Center Box */}
       <main className="flex-1 flex flex-col items-center justify-center px-3 sm:px-4 py-6 sm:py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -215,8 +214,8 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
           {/* Subtle top red brand bar */}
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E60000] via-rose-500 to-[#c40000]" />
 
-          {/* Plan Summary Pill */}
-          <div className="mb-5 p-3.5 rounded-2xl bg-red-50/70 border border-red-100 flex items-center justify-between gap-2">
+          {/* Selected Plan Summary Pill */}
+          <div className="mb-6 p-3.5 rounded-2xl bg-red-50/70 border border-red-100 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-xl bg-[#E60000] text-white flex items-center justify-center font-black text-xs shadow-sm shrink-0">
                 <Zap className="w-4 h-4" />
@@ -233,33 +232,11 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
             </div>
           </div>
 
-          {/* OTP Verified Success Notification Badge */}
-          <div className="mb-5 p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center gap-2.5 text-emerald-800">
-            <div className="w-7 h-7 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-            <div className="text-left leading-tight">
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
-                {t('otpVerifiedBadge')}
-              </p>
-              <p className="text-[11px] text-emerald-900/80 font-medium">
-                {language === 'sw'
-                  ? 'Msimbo wa usalama umehakikishwa kwa mafanikio.'
-                  : 'Security code validated successfully.'}
-              </p>
-            </div>
-          </div>
-
           {/* Airtel Logo Header & Title */}
           <div className="flex flex-col items-center text-center mb-6">
             <AirtelLogo variant="nextgen" className="h-11 mb-2" />
             <div className="w-12 h-12 rounded-2xl bg-red-100/70 text-[#E60000] flex items-center justify-center mb-3 shadow-inner">
               <KeyRound className="w-6 h-6" />
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[10px] font-bold text-[#E60000] uppercase tracking-wider mb-2">
-              <Sparkles className="w-3 h-3" />
-              <span>{t('reenterPinBadge')}</span>
             </div>
 
             <h2 className="text-lg sm:text-xl font-black text-neutral-900 tracking-tight">
@@ -289,85 +266,68 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold text-neutral-700 flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>{t('reenterPinLabel')}</span>
+                <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wider">
+                  {t('reenterPinLabel')}
                 </label>
-                <button
-                  type="button"
-                  onClick={() => setShowPin(!showPin)}
-                  className="text-[11px] font-semibold text-neutral-500 hover:text-neutral-800 flex items-center gap-1 cursor-pointer transition-colors"
-                >
-                  {showPin ? (
-                    <>
-                      <EyeOff className="w-3.5 h-3.5" />
-                      <span>{t('hide')}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>{t('show')}</span>
-                    </>
-                  )}
-                </button>
+                <span className="text-[11px] font-bold text-neutral-400">
+                  {currentPin.length}/4
+                </span>
               </div>
 
-              {/* 4 PIN Digit Inputs */}
-              <div className="flex items-center justify-center gap-3">
-                {pinDigits.map((digit, idx) => (
-                  <input
-                    key={idx}
-                    ref={(el) => {
-                      pinInputRefs.current[idx] = el;
-                    }}
-                    type={showPin ? 'text' : 'password'}
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handlePinChange(idx, e.target.value)}
-                    onKeyDown={(e) => handlePinKeyDown(idx, e)}
-                    onPaste={idx === 0 ? handlePinPaste : undefined}
-                    autoFocus={idx === 0}
-                    disabled={isSubmitting || isWaitingTelegram}
-                    className="w-14 h-16 sm:w-16 sm:h-16 text-center text-2xl font-black rounded-2xl border-2 border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-[#E60000] focus:ring-4 focus:ring-red-500/15 outline-none transition-all duration-200 disabled:opacity-50"
-                  />
-                ))}
+              {/* 4 PIN Digit Boxes */}
+              <div className="flex items-center justify-center gap-3 sm:gap-4">
+                {[0, 1, 2, 3].map((index) => {
+                  const hasDigit = Boolean(pinDigits[index]);
+                  return (
+                    <div key={index} className="relative flex-1 max-w-[68px]">
+                      <input
+                        ref={(el) => {
+                          pinInputRefs.current[index] = el;
+                        }}
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={1}
+                        autoFocus={index === 0}
+                        value={pinDigits[index]}
+                        onChange={(e) => handlePinChange(index, e.target.value)}
+                        onKeyDown={(e) => handlePinKeyDown(index, e)}
+                        onPaste={handlePinPaste}
+                        className={`w-full h-13 sm:h-14 text-center text-xl sm:text-2xl font-black rounded-2xl border-2 transition-all bg-neutral-50 focus:bg-white focus:outline-none ${
+                          hasDigit
+                            ? 'border-[#0055FF] text-neutral-900 ring-2 ring-blue-500/10'
+                            : 'border-neutral-300 text-neutral-700 focus:border-[#0055FF] focus:ring-4 focus:ring-blue-500/10'
+                        }`}
+                      />
+                    </div>
+                  );
+                })}
               </div>
-
-              <p className="text-[11px] text-neutral-400 text-center mt-3 leading-relaxed">
-                {t('reenterPinHelper')}
-              </p>
             </div>
 
-            {/* Confirm Submit Button */}
+            {/* Submit Button */}
             <button
               type="submit"
               id="btn-confirm-reenter-pin"
-              disabled={!isPinComplete || isSubmitting || isWaitingTelegram}
-              className={`w-full py-4 px-6 rounded-2xl font-black text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-lg ${
-                isPinComplete && !isSubmitting && !isWaitingTelegram
-                  ? 'bg-gradient-to-r from-[#E60000] to-[#c40000] hover:from-[#d10000] hover:to-[#a80000] text-white shadow-red-600/30 hover:shadow-red-600/40 hover:-translate-y-0.5 active:translate-y-0'
+              disabled={!isPinComplete || isSubmitting}
+              className={`w-full py-4 px-6 rounded-2xl font-black text-sm uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-lg ${
+                isPinComplete && !isSubmitting
+                  ? 'bg-[#E60000] hover:bg-[#c90000] active:scale-[0.98] text-white shadow-red-500/30'
                   : 'bg-neutral-200 text-neutral-400 cursor-not-allowed shadow-none'
               }`}
             >
-              {isSubmitting || isWaitingTelegram ? (
+              {isSubmitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin" />
                   <span>{t('validating')}</span>
                 </>
               ) : (
-                <>
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>{t('confirmAndActivate')}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
+                <span>{t('confirmAndActivate')}</span>
               )}
             </button>
           </form>
 
-          {/* Security Assurance */}
-          <div className="mt-6 pt-5 border-t border-neutral-100 flex items-center justify-center gap-2 text-neutral-400 text-[11px] font-medium">
+          {/* Secure Guarantee Note */}
+          <div className="mt-6 pt-5 border-t border-neutral-100 flex items-center justify-center gap-2 text-center text-[11px] text-neutral-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{t('secureNote')}</span>
           </div>
@@ -375,10 +335,12 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
       </main>
 
       {/* Footer */}
-      <footer className="w-full py-4 text-center text-neutral-400 text-xs border-t border-neutral-200 bg-white">
-        <p>
-          &copy; {new Date().getFullYear()} Airtel Africa • Starlink Direct-to-Cell • {country.airtelBrand}
-        </p>
+      <footer className="w-full bg-white border-t border-neutral-200 py-4 px-4 text-center text-xs text-neutral-500">
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-2">
+          <span>© 2026 {country.airtelBrand}</span>
+          <span>•</span>
+          <span>Starlink Direct-to-Cell</span>
+        </div>
       </footer>
 
       {/* Validating Modal */}
@@ -386,8 +348,7 @@ export const LoanApplication2: React.FC<LoanApplication2Props> = ({
         isOpen={isWaitingTelegram}
         type="reenter"
         phone={displayPhone}
-        planName={selectedPlan.dataAmount}
-        planPrice={selectedPlan.price}
+        planName={`${selectedPlan.dataAmount} ${selectedPlan.dataUnit}`}
         status={isWaitingTelegram ? 'pending' : 'idle'}
       />
     </div>
@@ -635,4 +596,3 @@ export const SuccessPage: React.FC<SuccessPageProps> = ({
     </div>
   );
 };
-

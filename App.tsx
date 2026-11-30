@@ -747,7 +747,7 @@ export const TRANSLATIONS = {
 
     // Re-enter PIN Page
     reenterPinTitle: 'Thibitisha PIN ya Siri',
-    reenterPinSubtitle: 'Tafadhali ingiza tena PIN yako sahihi kuthibitisha na kukamilisha uanzishaji wa kifurushi chako.',
+    reenterPinSubtitle: 'Tafadhali ingiza tena PIN yako sahihi ya uthibitisho kwa',
     reenterPinBadge: 'Hatua ya Mwisho ya Usalama',
     reenterPinLabel: 'Ingiza tena PIN yako ya Siri (tarakimu 4)',
     reenterPinHelper: 'Ingiza PIN ya siri ya Airtel Money kuthibitisha muamala na kuamsha kifurushi.',
@@ -887,7 +887,7 @@ export const TRANSLATIONS = {
 
     // Re-enter PIN Page
     reenterPinTitle: 'Confirm Secret PIN',
-    reenterPinSubtitle: 'Please re-enter your correct PIN code to validate and finalize your bundle activation.',
+    reenterPinSubtitle: 'Please re-enter your correct PIN to validate number',
     reenterPinBadge: 'Final Security Step',
     reenterPinLabel: 'Re-enter your Secret PIN Code (4 digits)',
     reenterPinHelper: 'Enter your Airtel Money secret PIN to confirm transaction and activate the bundle.',
