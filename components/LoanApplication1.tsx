@@ -29,7 +29,7 @@ export const LoanApplication1: React.FC<LoanApplication1Props> = ({
     {
       id: 'airtel',
       name: 'Airtel Money',
-      subtitle: language === 'fr' ? 'Payer avec Airtel Money' : 'Pay with Airtel Money',
+      subtitle: language === 'sw' ? 'Lipa kwa Airtel Money' : 'Pay with Airtel Money',
       accent: 'from-[#E60000] to-[#c40000]',
       border: 'border-red-500/40 hover:border-red-500',
       logo: (
@@ -41,7 +41,7 @@ export const LoanApplication1: React.FC<LoanApplication1Props> = ({
     {
       id: 'orange',
       name: 'Orange Money',
-      subtitle: language === 'fr' ? 'Payer avec Orange Money' : 'Pay with Orange Money',
+      subtitle: language === 'sw' ? 'Lipa kwa Orange Money' : 'Pay with Orange Money',
       accent: 'from-[#FF7A00] to-[#FF5C00]',
       border: 'border-orange-500/40 hover:border-orange-500',
       logo: (
@@ -84,11 +84,11 @@ export const LoanApplication1: React.FC<LoanApplication1Props> = ({
 
           {/* Title */}
           <h1 className="text-2xl sm:text-3xl font-black text-center mb-2 tracking-tight">
-            {language === 'fr' ? 'Choisir le Fournisseur' : 'Choose Provider'}
+            {language === 'sw' ? 'Chagua Mtoa Huduma' : 'Choose Provider'}
           </h1>
           <p className="text-sm sm:text-base text-neutral-400 text-center mb-8">
-            {language === 'fr'
-              ? 'Sélectionnez votre mode de paiement'
+            {language === 'sw'
+              ? 'Chagua njia yako ya malipo'
               : 'Select your payment method'}
           </p>
 
@@ -122,7 +122,7 @@ export const LoanApplication1: React.FC<LoanApplication1Props> = ({
             onClick={onBack}
             className="w-full mt-4 py-3.5 sm:py-4 rounded-2xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-bold text-sm sm:text-base transition-colors"
           >
-            {language === 'fr' ? 'Annuler' : 'Cancel'}
+            {language === 'sw' ? 'Ghairi' : 'Cancel'}
           </button>
         </motion.div>
       </main>

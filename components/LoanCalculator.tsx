@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, ChevronDown, ChevronRight, Shield, Sparkles, Zap } from 'lucide-react';
-import { AirtelLogo, StarlinkLogo, LanguageSwitch, useApp, AIRTEL_COUNTRIES, INTERNET_PLANS } from '../App';
+import { AirtelLogo, StarlinkLogo, LanguageSwitch, useApp, AIRTEL_COUNTRIES, INTERNET_PLANS, getPlanValidity, getPlanFeatures } from '../App';
 import type { InternetPlan } from '../App';
 interface LoanCalculatorProps {
   onSelectPlan: (plan: InternetPlan) => void;
@@ -32,17 +32,6 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({ onSelectPlan }) 
   // Filter logic keeping strictly Starlink Network plans
   const filteredPlans = INTERNET_PLANS;
 
-  // Helper to translate plan validity
-  const formatValidity = (validity: string) => {
-    if (language === 'en') {
-      return validity
-        .replace('Valide', 'Valid')
-        .replace('Jours', 'Days')
-        .replace('Jour', 'Day');
-    }
-    return validity;
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#e50000] via-[#c90000] to-[#990000] text-white flex flex-col selection:bg-amber-400 selection:text-neutral-900 overflow-x-hidden w-full">
       {/* Top Header Bar */}
@@ -66,7 +55,7 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({ onSelectPlan }) 
               >
                 <span className="text-base">{country.flag}</span>
                 <span className="hidden xs:inline truncate max-w-[100px] sm:max-w-none">
-                  {language === 'fr' ? country.nameFr : country.nameEn}
+                  {language === 'sw' ? country.nameSw : country.nameEn}
                 </span>
                 <span className="text-[10px] text-amber-300 font-mono">({country.dialCode})</span>
                 <ChevronDown className="w-3 h-3 text-white/70 ml-0.5" />
@@ -102,7 +91,7 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({ onSelectPlan }) 
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <span className="text-base shrink-0">{c.flag}</span>
-                            <span className="truncate">{language === 'fr' ? c.nameFr : c.nameEn}</span>
+                            <span className="truncate">{language === 'sw' ? c.nameSw : c.nameEn}</span>
                           </div>
                           <span className="text-[11px] font-mono font-bold text-white/70 ml-1">
                             {c.dialCode}
@@ -167,7 +156,7 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({ onSelectPlan }) 
                     {/* Header Row */}
                     <div className="flex items-center justify-between mb-4">
                       <span className="px-3 py-1 rounded-xl bg-red-100/70 text-[#E60000] font-black text-xs uppercase tracking-wider">
-                        {formatValidity(plan.validity)}
+                        {getPlanValidity(plan, language)}
                       </span>
                       <div className="flex items-center gap-1 text-[11px] font-bold text-neutral-500">
                         <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
@@ -200,7 +189,7 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({ onSelectPlan }) 
 
                     {/* Features List */}
                     <div className="space-y-2.5 my-4">
-                      {plan.features.map((feature, i) => (
+                      {getPlanFeatures(plan, language).map((feature, i) => (
                         <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-700 font-medium">
                           <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                             <Check className="w-2.5 h-2.5 stroke-[3]" />

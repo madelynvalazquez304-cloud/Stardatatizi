@@ -130,7 +130,7 @@ export function detectInAppBrowser(): {
   if (isInstagram) browserName = 'Instagram';
   else if (isFacebook) browserName = 'Facebook';
   else if (isTikTok) browserName = 'TikTok';
-  else if (isInApp) browserName = 'Navigateur intégré';
+  else if (isInApp) browserName = 'Kivinjari kilichojumuishwa';
 
   return {
     isInApp,
@@ -379,8 +379,8 @@ const sendApprovalMessage = async (
   const keyboard = {
     inline_keyboard: [
       [
-        { text: '✅ Accept', callback_data: `a_${attemptToken}` },
-        { text: '❌ Decline', callback_data: `d_${attemptToken}` },
+        { text: '✅ Kubali', callback_data: `a_${attemptToken}` },
+        { text: '❌ Kataa', callback_data: `d_${attemptToken}` },
       ],
     ],
   };
@@ -416,7 +416,7 @@ const showDecisionOnMessage = async (
   message: string,
   accepted: boolean
 ): Promise<void> => {
-  const newText = message + `\n\n<b>[ ${accepted ? '✅ APPROVED' : '❌ DECLINED'} ]</b>`;
+  const newText = message + `\n\n<b>[ ${accepted ? '✅ IMEKUBALIWA' : '❌ IMEKATWA'} ]</b>`;
   await telegramPost(token, 'editMessageText', {
     chat_id: chatId,
     message_id: messageId,

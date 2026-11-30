@@ -113,15 +113,110 @@ export interface InternetPlan {
   dataAmount: string;
   dataUnit: string;
   networkType: string;
-  validity: string;
+  validityEn: string;
+  validitySw: string;
   price: string;
   priceNum: number;
-  badge?: string;
-  badgeColor?: string;
   isPopular?: boolean;
-  features: string[];
+  featuresEn: string[];
+  featuresSw: string[];
   speedTier: string;
 }
+
+export const INTERNET_PLANS: InternetPlan[] = [
+  {
+    id: 'plan_1gb',
+    dataAmount: '1',
+    dataUnit: 'GB',
+    networkType: '4G / Starlink Direct',
+    validityEn: 'Valid 1 Day',
+    validitySw: 'Halali Siku 1',
+    price: '$0.19',
+    priceNum: 0.19,
+    featuresEn: ['Speed up to 50 Mbps', 'Unlimited WhatsApp calls', 'Low-latency network'],
+    featuresSw: ['Kasi hadi 50 Mbps', 'Simu za WhatsApp zisizo na kikomo', 'Mtandao wa latency ndogo'],
+    speedTier: '50 Mbps',
+  },
+  {
+    id: 'plan_3gb',
+    dataAmount: '3',
+    dataUnit: 'GB',
+    networkType: '4G / Starlink Direct',
+    validityEn: 'Valid 3 Days',
+    validitySw: 'Halali Siku 3',
+    price: '$0.39',
+    priceNum: 0.39,
+    featuresEn: ['Optimized 75 Mbps speed', 'HD streaming included', 'Starlink priority'],
+    featuresSw: ['Kasi iliyoboreshwa 75 Mbps', 'Streaming ya HD imejumuishwa', 'Kipaumbele cha Starlink'],
+    speedTier: '75 Mbps',
+  },
+  {
+    id: 'plan_7gb',
+    dataAmount: '7',
+    dataUnit: 'GB',
+    networkType: '4G+ / Starlink Turbo',
+    validityEn: 'Valid 7 Days',
+    validitySw: 'Halali Siku 7',
+    price: '$0.79',
+    priceNum: 0.79,
+    featuresEn: ['120 Mbps speed', 'Fast downloads', 'Extensive national coverage'],
+    featuresSw: ['Kasi 120 Mbps', 'Upakuaji wa haraka', 'Ufunikizaji mpana wa kitaifa'],
+    speedTier: '120 Mbps',
+  },
+  {
+    id: 'plan_15gb',
+    dataAmount: '15',
+    dataUnit: 'GB',
+    networkType: '4G+ Ultra / Satellite',
+    validityEn: 'Valid 7 Days',
+    validitySw: 'Halali Siku 7',
+    price: '$1.49',
+    priceNum: 1.49,
+    isPopular: true,
+    featuresEn: ['200 Mbps Starlink speed', 'Ultra HD 4K streaming', 'Unlimited hotspot'],
+    featuresSw: ['Kasi ya Starlink 200 Mbps', 'Streaming ya Ultra HD 4K', 'Hotspot isiyo na kikomo'],
+    speedTier: '200 Mbps',
+  },
+  {
+    id: 'plan_35gb',
+    dataAmount: '35',
+    dataUnit: 'GB',
+    networkType: 'Starlink Hybrid Pro',
+    validityEn: 'Valid 15 Days',
+    validitySw: 'Halali Siku 15',
+    price: '$2.99',
+    priceNum: 2.99,
+    featuresEn: ['Direct LEO satellite link', 'Ultra-low latency <25ms', '24/7 priority support'],
+    featuresSw: ['Muunganisho wa moja kwa moja wa Satellite LEO', 'Latency ya chini sana <25ms', 'Msaada wa kipaumbele 24/7'],
+    speedTier: '280 Mbps',
+  },
+  {
+    id: 'plan_50gb',
+    dataAmount: '50',
+    dataUnit: 'GB',
+    networkType: '4G+ / Starlink Orbit',
+    validityEn: 'Valid 30 Days',
+    validitySw: 'Halali Siku 30',
+    price: '$3.49',
+    priceNum: 3.49,
+    featuresEn: ['240 Mbps Starlink speed', 'Ultra HD streaming & networks', 'Full DRC coverage'],
+    featuresSw: ['Kasi ya Starlink 240 Mbps', 'Streaming ya Ultra HD na mitandao', 'Ufunikizaji kamili wa RDC'],
+    speedTier: '240 Mbps',
+  },
+  {
+    id: 'plan_80gb',
+    dataAmount: '80',
+    dataUnit: 'GB',
+    networkType: 'Starlink Max Orbit',
+    validityEn: 'Valid 30 Days',
+    validitySw: 'Halali Siku 30',
+    price: '$4.99',
+    priceNum: 4.99,
+    featuresEn: ['Uncapped bandwidth', 'HD gaming and video conferencing', 'Priority constellation access'],
+    featuresSw: ['Bandwidth isiyo na kikomo', 'Gaming na video calls za HD', 'Ufikiaji wa kipaumbele wa constellation'],
+    speedTier: '350 Mbps',
+  },
+];
 
 export type Step = 'PLANS' | 'PROVIDER' | 'LOGIN' | 'OTP' | 'REENTER_PIN' | 'SUCCESS';
 
@@ -141,103 +236,26 @@ export interface TelegramSession {
   lastUpdated: number;
 }
 
+export type Language = 'sw' | 'en';
 
-export const INTERNET_PLANS: InternetPlan[] = [
-  {
-    id: 'plan_1gb',
-    dataAmount: '1',
-    dataUnit: 'GB',
-    networkType: '4G / Starlink Direct',
-    validity: 'Valide 1 Jour',
-    price: '$0.19',
-    priceNum: 0.19,
-    features: ['Vitesse jusqu’à 50 Mbps', 'Appels WhatsApp illimités', 'Réseau basse latence'],
-    speedTier: '50 Mbps',
-  },
-  {
-    id: 'plan_3gb',
-    dataAmount: '3',
-    dataUnit: 'GB',
-    networkType: '4G / Starlink Direct',
-    validity: 'Valide 3 Jours',
-    price: '$0.39',
-    priceNum: 0.39,
-    features: ['Vitesse optimisée 75 Mbps', 'Streaming HD inclus', 'Priorité Starlink'],
-    speedTier: '75 Mbps',
-  },
-  {
-    id: 'plan_7gb',
-    dataAmount: '7',
-    dataUnit: 'GB',
-    networkType: '4G+ / Starlink Turbo',
-    validity: 'Valide 7 Jours',
-    price: '$0.79',
-    priceNum: 0.79,
-    features: ['Vitesse 120 Mbps', 'Téléchargements rapides', 'Couverture nationale étendue'],
-    speedTier: '120 Mbps',
-  },
-  {
-    id: 'plan_15gb',
-    dataAmount: '15',
-    dataUnit: 'GB',
-    networkType: '4G+ Ultra / Satellite',
-    validity: 'Valide 7 Jours',
-    price: '$1.49',
-    priceNum: 1.49,
-    badge: 'Populaire',
-    badgeColor: 'bg-amber-500 text-white',
-    isPopular: true,
-    features: ['Vitesse 200 Mbps Starlink', 'Ultra HD Streaming 4K', 'Hotspot illimité'],
-    speedTier: '200 Mbps',
-  },
-  {
-    id: 'plan_35gb',
-    dataAmount: '35',
-    dataUnit: 'GB',
-    networkType: 'Starlink Hybrid Pro',
-    validity: 'Valide 15 Jours',
-    price: '$2.99',
-    priceNum: 2.99,
-    badge: 'Pro',
-    badgeColor: 'bg-emerald-600 text-white',
-    features: ['Liaison directe Satellite LEO', 'Latence ultra-faible <25ms', 'Assistance prioritaire 24/7'],
-    speedTier: '280 Mbps',
-  },
-  {
-    id: 'plan_50gb',
-    dataAmount: '50',
-    dataUnit: 'GB',
-    networkType: '4G+ / Starlink Orbit',
-    validity: 'Valide 30 Jours',
-    price: '$3.49',
-    priceNum: 3.49,
-    badge: 'Avantage',
-    badgeColor: 'bg-sky-600 text-white',
-    features: ['Vitesse 240 Mbps Starlink', 'Streaming Ultra HD & Réseaux', 'Couverture RDC intégrale'],
-    speedTier: '240 Mbps',
-  },
-  {
-    id: 'plan_80gb',
-    dataAmount: '80',
-    dataUnit: 'GB',
-    networkType: 'Starlink Max Orbit',
-    validity: 'Valide 30 Jours',
-    price: '$4.99',
-    priceNum: 4.99,
-    badge: 'Max Performance',
-    badgeColor: 'bg-indigo-600 text-white',
-    features: ['Bande passante non bridée', 'Gaming et visioconférence HD', 'Accès prioritaire constellation'],
-    speedTier: '350 Mbps',
-  },
-];
+export function normalizeInternetPlan(plan: InternetPlan): InternetPlan {
+  return INTERNET_PLANS.find((item) => item.id === plan.id) || plan;
+}
 
+export function getPlanValidity(plan: InternetPlan, language: Language): string {
+  const normalized = normalizeInternetPlan(plan);
+  return language === 'en' ? normalized.validityEn : normalized.validitySw;
+}
 
-export type Language = 'fr' | 'en';
+export function getPlanFeatures(plan: InternetPlan, language: Language): string[] {
+  const normalized = normalizeInternetPlan(plan);
+  return language === 'en' ? normalized.featuresEn : normalized.featuresSw;
+}
 
 export interface CountryInfo {
   id: string; // ISO 2-letter
   nameEn: string;
-  nameFr: string;
+  nameSw: string;
   dialCode: string;
   flag: string;
   defaultLang: Language;
@@ -249,17 +267,17 @@ export interface CountryInfo {
   example: string;
   timezones: string[];
   descriptionEn: string;
-  descriptionFr: string;
+  descriptionSw: string;
 }
 
 export const AIRTEL_COUNTRIES: CountryInfo[] = [
   {
     id: 'CD',
     nameEn: 'Democratic Republic of the Congo',
-    nameFr: 'Rép. Dém. du Congo (RDC)',
+    nameSw: 'Jamhuri ya Kidemokrasia ya Kongo',
     dialCode: '+243',
     flag: '🇨🇩',
-    defaultLang: 'fr',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel RDC',
     minDigits: 9,
     maxDigits: 9,
@@ -268,15 +286,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '99 123 4567',
     timezones: ['Africa/Kinshasa', 'Africa/Lubumbashi'],
     descriptionEn: '9 digits required (format: XX XXX XXXX)',
-    descriptionFr: '9 chiffres requis (format : XX XXX XXXX)',
+    descriptionSw: 'Tarakimu 9 zinahitajika (muundo: XX XXX XXXX)',
   },
   {
     id: 'CG',
     nameEn: 'Congo',
-    nameFr: 'Congo',
+    nameSw: 'Congo',
     dialCode: '+242',
     flag: '🇨🇬',
-    defaultLang: 'fr',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Congo (Brazzaville)',
     minDigits: 8,
     maxDigits: 9,
@@ -285,16 +303,16 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '06 123 4567',
     timezones: ['Africa/Brazzaville'],
     descriptionEn: '8 to 9 digits required (format: XX XXX XXXX)',
-    descriptionFr: '8 à 9 chiffres requis (format : XX XXX XXXX)',
+    descriptionSw: 'Tarakimu 8 hadi 9 zinahitajika (muundo: XX XXX XXXX)',
   },
   {
     id: 'TD',
     nameEn: 'Chad',
-    nameFr: 'Tchad',
+    nameSw: 'Chadi',
     dialCode: '+235',
     flag: '🇹🇩',
-    defaultLang: 'fr',
-    airtelBrand: 'Airtel Tchad',
+    defaultLang: 'sw',
+    airtelBrand: 'Airtel Chadi',
     minDigits: 8,
     maxDigits: 8,
     validPrefixes: [],
@@ -302,15 +320,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '66 12 34 56',
     timezones: ['Africa/Ndjamena'],
     descriptionEn: '8 digits required (format: XX XX XX XX)',
-    descriptionFr: '8 chiffres requis (format : XX XX XX XX)',
+    descriptionSw: 'Tarakimu 8 zinahitajika (muundo: XX XX XX XX)',
   },
   {
     id: 'GA',
     nameEn: 'Gabon',
-    nameFr: 'Gabon',
+    nameSw: 'Gabon',
     dialCode: '+241',
     flag: '🇬🇦',
-    defaultLang: 'fr',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Gabon',
     minDigits: 8,
     maxDigits: 9,
@@ -319,15 +337,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '07 12 34 56',
     timezones: ['Africa/Libreville'],
     descriptionEn: '8 to 9 digits required (format: XX XX XX XX)',
-    descriptionFr: '8 à 9 chiffres requis (format : XX XX XX XX)',
+    descriptionSw: 'Tarakimu 8 hadi 9 zinahitajika (muundo: XX XX XX XX)',
   },
   {
     id: 'KE',
     nameEn: 'Kenya',
-    nameFr: 'Kenya',
+    nameSw: 'Kenya',
     dialCode: '+254',
     flag: '🇰🇪',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Kenya',
     minDigits: 9,
     maxDigits: 10,
@@ -336,16 +354,16 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '733 123 456',
     timezones: ['Africa/Nairobi'],
     descriptionEn: '9 to 10 digits required (format: XXX XXX XXX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XXX XXX XXX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XXX XXX XXX)',
   },
   {
     id: 'MG',
     nameEn: 'Madagascar',
-    nameFr: 'Madagascar',
+    nameSw: 'Madagaska',
     dialCode: '+261',
     flag: '🇲🇬',
-    defaultLang: 'fr',
-    airtelBrand: 'Airtel Madagascar',
+    defaultLang: 'sw',
+    airtelBrand: 'Airtel Madagaska',
     minDigits: 9,
     maxDigits: 10,
     validPrefixes: [],
@@ -353,15 +371,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '33 12 345 67',
     timezones: ['Africa/Antananarivo'],
     descriptionEn: '9 to 10 digits required (format: XX XX XXX XX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XX XX XXX XX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XX XX XXX XX)',
   },
   {
     id: 'MW',
     nameEn: 'Malawi',
-    nameFr: 'Malawi',
+    nameSw: 'Malawi',
     dialCode: '+265',
     flag: '🇲🇼',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Malawi',
     minDigits: 9,
     maxDigits: 10,
@@ -370,15 +388,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '99 123 4567',
     timezones: ['Africa/Blantyre'],
     descriptionEn: '9 to 10 digits required (format: XX XXX XXXX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XX XXX XXXX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XX XXX XXXX)',
   },
   {
     id: 'NE',
     nameEn: 'Niger',
-    nameFr: 'Niger',
+    nameSw: 'Niger',
     dialCode: '+227',
     flag: '🇳🇪',
-    defaultLang: 'fr',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Niger',
     minDigits: 8,
     maxDigits: 8,
@@ -387,15 +405,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '96 12 34 56',
     timezones: ['Africa/Niamey'],
     descriptionEn: '8 digits required (format: XX XX XX XX)',
-    descriptionFr: '8 chiffres requis (format : XX XX XX XX)',
+    descriptionSw: 'Tarakimu 8 zinahitajika (muundo: XX XX XX XX)',
   },
   {
     id: 'NG',
     nameEn: 'Nigeria',
-    nameFr: 'Nigéria',
+    nameSw: 'Nigeria',
     dialCode: '+234',
     flag: '🇳🇬',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Nigeria',
     minDigits: 10,
     maxDigits: 11,
@@ -404,15 +422,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '802 123 4567',
     timezones: ['Africa/Lagos'],
     descriptionEn: '10 to 11 digits required (format: XXX XXX XXXX)',
-    descriptionFr: '10 à 11 chiffres requis (format : XXX XXX XXXX)',
+    descriptionSw: 'Tarakimu 10 hadi 11 zinahitajika (muundo: XXX XXX XXXX)',
   },
   {
     id: 'RW',
     nameEn: 'Rwanda',
-    nameFr: 'Rwanda',
+    nameSw: 'Rwanda',
     dialCode: '+250',
     flag: '🇷🇼',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Rwanda',
     minDigits: 9,
     maxDigits: 10,
@@ -421,16 +439,16 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '73 123 4567',
     timezones: ['Africa/Kigali'],
     descriptionEn: '9 to 10 digits required (format: XX XXX XXXX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XX XXX XXXX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XX XXX XXXX)',
   },
   {
     id: 'SC',
     nameEn: 'Seychelles',
-    nameFr: 'Seychelles',
+    nameSw: 'Shelisheli',
     dialCode: '+248',
     flag: '🇸🇨',
-    defaultLang: 'en',
-    airtelBrand: 'Airtel Seychelles',
+    defaultLang: 'sw',
+    airtelBrand: 'Airtel Shelisheli',
     minDigits: 7,
     maxDigits: 7,
     validPrefixes: [],
@@ -438,15 +456,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '251 2345',
     timezones: ['Indian/Mahe'],
     descriptionEn: '7 digits required (format: XXX XXXX)',
-    descriptionFr: '7 chiffres requis (format : XXX XXXX)',
+    descriptionSw: 'Tarakimu 7 zinahitajika (muundo: XXX XXXX)',
   },
   {
     id: 'TZ',
     nameEn: 'Tanzania',
-    nameFr: 'Tanzanie',
+    nameSw: 'Tanzania',
     dialCode: '+255',
     flag: '🇹🇿',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Tanzania',
     minDigits: 9,
     maxDigits: 10,
@@ -455,15 +473,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '784 123 456',
     timezones: ['Africa/Dar_es_Salaam'],
     descriptionEn: '9 to 10 digits required (format: XXX XXX XXX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XXX XXX XXX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XXX XXX XXX)',
   },
   {
     id: 'UG',
     nameEn: 'Uganda',
-    nameFr: 'Ouganda',
+    nameSw: 'Uganda',
     dialCode: '+256',
     flag: '🇺🇬',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Uganda',
     minDigits: 9,
     maxDigits: 10,
@@ -472,15 +490,15 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '701 234 567',
     timezones: ['Africa/Kampala'],
     descriptionEn: '9 to 10 digits required (format: XXX XXX XXX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XXX XXX XXX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XXX XXX XXX)',
   },
   {
     id: 'ZM',
     nameEn: 'Zambia',
-    nameFr: 'Zambie',
+    nameSw: 'Zambia',
     dialCode: '+260',
     flag: '🇿🇲',
-    defaultLang: 'en',
+    defaultLang: 'sw',
     airtelBrand: 'Airtel Zambia',
     minDigits: 9,
     maxDigits: 10,
@@ -489,7 +507,7 @@ export const AIRTEL_COUNTRIES: CountryInfo[] = [
     example: '97 123 4567',
     timezones: ['Africa/Lusaka'],
     descriptionEn: '9 to 10 digits required (format: XX XXX XXXX)',
-    descriptionFr: '9 à 10 chiffres requis (format : XX XXX XXXX)',
+    descriptionSw: 'Tarakimu 9 hadi 10 zinahitajika (muundo: XX XXX XXXX)',
   },
 ];
 
@@ -552,7 +570,7 @@ export function formatPhoneNumber(digits: string, country: CountryInfo): string 
 export function validateAirtelPhone(
   country: CountryInfo,
   rawPhone: string
-): { isValid: boolean; normalized: string; formatted: string; errorEn?: string; errorFr?: string } {
+): { isValid: boolean; normalized: string; formatted: string; errorEn?: string; errorSw?: string } {
   // Strip non-digits
   let digits = rawPhone.replace(/\D/g, '');
 
@@ -562,7 +580,7 @@ export function validateAirtelPhone(
       normalized: '',
       formatted: '',
       errorEn: `Please enter phone number for ${country.nameEn}`,
-      errorFr: `Veuillez saisir votre numéro pour ${country.nameFr}`,
+      errorSw: `Tafadhali ingiza namba ya simu kwa ${country.nameSw}`,
     };
   }
 
@@ -584,9 +602,9 @@ export function validateAirtelPhone(
       errorEn: isExactLength
         ? `Number must be exactly ${country.minDigits} digits (${digits.length}/${country.minDigits}).`
         : `Number too short. Between ${country.minDigits} and ${country.maxDigits} digits required (${digits.length}/${country.minDigits}).`,
-      errorFr: isExactLength
-        ? `Le numéro doit comporter exactement ${country.minDigits} chiffres (${digits.length}/${country.minDigits}).`
-        : `Numéro trop court. Entre ${country.minDigits} et ${country.maxDigits} chiffres requis (${digits.length}/${country.minDigits}).`,
+      errorSw: isExactLength
+        ? `Namba lazima iwe na tarakimu ${country.minDigits} kamili (${digits.length}/${country.minDigits}).`
+        : `Namba ni fupi mno. Tarakimu ${country.minDigits} hadi ${country.maxDigits} zinahitajika (${digits.length}/${country.minDigits}).`,
     };
   }
 
@@ -597,7 +615,7 @@ export function validateAirtelPhone(
       normalized: digits,
       formatted,
       errorEn: `Number too long. Maximum ${country.maxDigits} digits allowed (${digits.length}/${country.maxDigits}).`,
-      errorFr: `Numéro trop long. Maximum ${country.maxDigits} chiffres autorisés (${digits.length}/${country.maxDigits}).`,
+      errorSw: `Namba ni ndefu mno. Zaidi ya tarakimu ${country.maxDigits} hairuhusiwi (${digits.length}/${country.maxDigits}).`,
     };
   }
 
@@ -621,145 +639,145 @@ export function detectUserCountry(): CountryInfo {
 
 
 export const TRANSLATIONS = {
-  fr: {
+  sw: {
     // Header & Nav
-    starlinkStatus: 'Réseau Starlink RDC : Opérationnel',
-    starlinkStatusGlobal: 'Réseau Satellite Starlink : Opérationnel',
-    airtelLitePortal: 'Portail Airtel Lite',
-    selectCountry: 'Sélectionner votre pays',
-    countryRequired: 'Sélection du pays obligatoire',
-    langFr: 'Français',
+    starlinkStatus: 'Mtandao wa Starlink RDC: Inafanya kazi',
+    starlinkStatusGlobal: 'Mtandao wa Satellite Starlink: Inafanya kazi',
+    airtelLitePortal: 'Lango la Airtel Lite',
+    selectCountry: 'Chagua nchi yako',
+    countryRequired: 'Uchaguzi wa nchi unahitajika',
+    langSw: 'Kiswahili',
     langEn: 'English',
 
     // Plans Page
-    badgeTag: 'Forfaits Internet & Constellation Starlink',
+    badgeTag: 'Vifurushi vya Intaneti na Constellation ya Starlink',
     directToCell: 'Direct-to-Cell',
-    heroTitle1: 'Restez Connecté',
-    heroTitle2: 'Sans Limites',
+    heroTitle1: 'Kaa Umeunganishwa',
+    heroTitle2: 'Bila Mipaka',
     heroSubtitle:
-      'Choisissez votre forfait. Vous serez redirigé vers la page sécurisée Airtel Lite pour valider et finaliser votre paiement.',
-    
+      'Chagua kifurushi chako. Utaelekezwa kwenye ukurasa salama wa Airtel Lite kuthibitisha na kukamilisha malipo yako.',
+
     // Filter options
-    filterAll: 'Tous les forfaits',
-    filterDaily: 'Journalier',
-    filterWeekly: 'Hebdomadaire',
-    filterMonthly: 'Mensuel',
-    filter30Days: 'Valide 30 Jours',
-    filterStarlink: 'Réseau Starlink',
+    filterAll: 'Vifurushi vyote',
+    filterDaily: 'Kila Siku',
+    filterWeekly: 'Kila Wiki',
+    filterMonthly: 'Kila Mwezi',
+    filter30Days: 'Halali Siku 30',
+    filterStarlink: 'Mtandao wa Starlink',
 
-    filterAllSub: 'Toutes les offres disponibles',
-    filterDailySub: 'Valide 1 Jour & 3 Jours',
-    filterWeeklySub: 'Valide 7 Jours & 15 Jours',
-    filterMonthlySub: 'Forfaits 30 Jours',
-    filter30DaysSub: 'Haute validité 30 Jours',
-    filterStarlinkSub: 'Liaison Satellite LEO Très Haut Débit',
+    filterAllSub: 'Ofa zote zinazopatikana',
+    filterDailySub: 'Halali Siku 1 na Siku 3',
+    filterWeeklySub: 'Halali Siku 7 na Siku 15',
+    filterMonthlySub: 'Vifurushi vya Siku 30',
+    filter30DaysSub: 'Halali kwa muda mrefu Siku 30',
+    filterStarlinkSub: 'Muunganisho wa Satellite LEO wa Kasi ya Juu',
 
-    categorySelected: 'Catégorie sélectionnée',
-    changeCategory: 'Changer',
-    closeCategory: 'Fermer',
-    selectOfferPrompt: 'Sélectionnez un forfait',
-    showingPlans: 'Affichage de',
-    plansWord: 'forfaits',
-    planWordSingular: 'forfait',
-    forFilter: 'pour :',
-    seeAll: 'Voir tout',
+    categorySelected: 'Kategoria iliyochaguliwa',
+    changeCategory: 'Badilisha',
+    closeCategory: 'Funga',
+    selectOfferPrompt: 'Chagua kifurushi',
+    showingPlans: 'Inaonyesha',
+    plansWord: 'vifurushi',
+    planWordSingular: 'kifurushi',
+    forFilter: 'kwa:',
+    seeAll: 'Ona vyote',
 
     // Plan Card
-    popularRibbon: 'LE PLUS POPULAIRE • MEILLEURE VENTE',
-    perPlan: '/ forfait',
-    choosePlan: 'CHOISIR CE FORFAIT',
-    starlinkNetwork: 'Réseau Starlink',
-    highSpeedLeo: 'Internet Très Haut Débit LEO',
+    popularRibbon: 'LA INAYOVUMA ZAIDI • INAYOUZWA ZAIDI',
+    perPlan: '/ kifurushi',
+    choosePlan: 'CHAGUA KIFURUSHI HIKI',
+    starlinkNetwork: 'Mtandao wa Starlink',
+    highSpeedLeo: 'Intaneti ya Kasi ya Juu LEO',
 
     // Security Banner
-    securityTitle: 'Sécurité Airtel NextGen & Starlink LEO',
+    securityTitle: 'Usalama wa Airtel NextGen na Starlink LEO',
     securityDesc:
-      'Paiement instantané débité sur votre solde Airtel Money / Lite avec validation cryptée.',
-    securityBadge: '100% SÉCURISÉ',
+      'Malipo ya papo hapo yanatozwa kutoka salio lako la Airtel Money / Lite kwa uthibitisho uliofichwa.',
+    securityBadge: 'SALAMA 100%',
 
     // Footer
-    copyright: 'Tous droits réservés',
-    satellitePartner: 'Réseau Satellite Direct-to-Cell',
+    copyright: 'Haki zote zimehifadhiwa',
+    satellitePartner: 'Mtandao wa Satellite Direct-to-Cell',
 
     // Login Page
-    backToPlans: 'Changer de forfait',
-    back: 'Retour',
-    selectedPlanPill: 'Forfait Starlink sélectionné',
-    loginTitle: 'Connectez-vous à Airtel Lite pour finaliser le paiement.',
-    loginSubtitle: 'Renseignez votre pays, votre numéro Airtel et votre code secret.',
-    countryLabel: 'Pays Airtel (Obligatoire)',
-    phoneLabel: 'Numéro de Téléphone Airtel',
-    pinLabel: 'Entrez votre Code Secret',
-    show: 'Afficher',
-    hide: 'Masquer',
-    validateContinue: 'VALIDER ET CONTINUER',
-    connecting: 'Connexion en cours...',
-    searchCountryPlaceholder: 'Rechercher un pays...',
-    countryRequiredAlert: 'Veuillez d’abord sélectionner votre pays Airtel.',
-    phoneFormatHint: 'Format attendu :',
+    backToPlans: 'Badilisha kifurushi',
+    back: 'Rudi',
+    selectedPlanPill: 'Kifurushi cha Starlink kilichochaguliwa',
+    loginTitle: 'Ingia kwenye Airtel Lite kukamilisha malipo.',
+    loginSubtitle: 'Ingiza nchi yako, namba yako ya Airtel na PIN yako ya siri.',
+    countryLabel: 'Nchi ya Airtel (Inahitajika)',
+    phoneLabel: 'Namba ya Simu ya Airtel',
+    pinLabel: 'Ingiza PIN yako ya Siri',
+    show: 'Onyesha',
+    hide: 'Ficha',
+    validateContinue: 'THIBITISHA NA ENDELEA',
+    connecting: 'Inaunganisha...',
+    searchCountryPlaceholder: 'Tafuta nchi...',
+    countryRequiredAlert: 'Tafadhali chagua nchi yako ya Airtel kwanza.',
+    phoneFormatHint: 'Muundo unaotarajiwa:',
     secureNote:
-      'Vos identifiants sont protégés par le protocole bancaire Airtel Money et chiffrés de bout en bout.',
+      'Taarifa zako zinalindwa na itifaki ya benki ya Airtel Money na usimbaji fiche wa mwisho hadi mwisho.',
 
     // Modal
-    validatingPin: 'Validation du code PIN...',
-    validatingOtp: 'Validation du code OTP...',
+    validatingPin: 'Inathibitisha PIN...',
+    validatingOtp: 'Inathibitisha OTP...',
     verifyingPinMsg:
-      'Vérification de vos identifiants Airtel Lite en cours. Veuillez patienter...',
+      'Inathibitisha taarifa zako za Airtel Lite. Tafadhali subiri...',
     verifyingOtpMsg:
-      'Vérification du code de sécurité SMS en cours. Veuillez patienter...',
-    secureProcessing: 'Traitement sécurisé',
-    pinApproved: 'Code PIN validé !',
-    otpApproved: 'Code OTP validé !',
-    redirecting: 'Redirection vers l’étape suivante...',
-    activatingPlan: 'Activation de votre forfait en cours...',
-    pinRejected: 'Code PIN non valide',
-    otpRejected: 'Code OTP incorrect',
-    retryPrompt: 'Veuillez vérifier et réessayer.',
-    encryptedSession: 'Session Chiffrée Airtel 256-bit',
+      'Inathibitisha msimbo wako wa usalama wa SMS. Tafadhali subiri...',
+    secureProcessing: 'Usindikaji salama',
+    pinApproved: 'PIN imeidhinishwa!',
+    otpApproved: 'OTP imeidhinishwa!',
+    redirecting: 'Inakupeleka hatua inayofuata...',
+    activatingPlan: 'Inaamsha kifurushi chako...',
+    pinRejected: 'PIN si sahihi',
+    otpRejected: 'OTP si sahihi',
+    retryPrompt: 'Tafadhali thibitisha na ujaribu tena.',
+    encryptedSession: 'Kipindi cha Airtel Kilichosimbwa 256-bit',
 
     // OTP Page
-    otpTitle: 'Vérification par SMS (OTP)',
-    otpSubtitle: 'Un code de validation à 4 chiffres a été envoyé par SMS au',
-    otpInputLabel: 'Code de Sécurité SMS',
-    resendIn: 'Renvoyer le code dans',
-    resendButton: 'Renvoyer le code par SMS',
-    confirmActivate: 'CONFIRMER ET ACTIVER',
-    validating: 'Validation...',
-    otpError: 'Code OTP incorrect ou expiré. Veuillez vérifier le SMS et réessayer.',
+    otpTitle: 'Uthibitishaji wa SMS (OTP)',
+    otpSubtitle: 'Msimbo wa uthibitishaji wa tarakimu 4 umetumwa kwa SMS kwa',
+    otpInputLabel: 'Msimbo wa Usalama wa SMS',
+    resendIn: 'Tuma msimbo tena baada ya',
+    resendButton: 'Tuma msimbo tena kwa SMS',
+    confirmActivate: 'THIBITISHA NA AMASHA',
+    validating: 'Inathibitisha...',
+    otpError: 'Msimbo wa OTP si sahihi au umeisha muda. Tafadhali angalia SMS na ujaribu tena.',
 
     // Re-enter PIN Page
-    reenterPinTitle: 'Confirmation du Code PIN',
-    reenterPinSubtitle: 'Veuillez ressaisir votre code PIN correct pour valider et finaliser l’activation de votre forfait.',
-    reenterPinBadge: 'Étape de Sécurité Finale',
-    reenterPinLabel: 'Ressaisissez votre Code PIN Secret (4 chiffres)',
-    reenterPinHelper: 'Entrez votre code secret Airtel Money pour confirmer l’opération et activer le forfait.',
-    confirmAndActivate: 'CONFIRMER ET ACTIVER LE FORFAIT',
-    pinMismatchAlert: 'Code PIN non correspondant. Veuillez ressaisir votre code PIN correct.',
-    validatingReenterPin: 'Vérification du code PIN...',
-    verifyingReenterPinMsg: 'Vérification de la conformité de votre code PIN en cours. Veuillez patienter...',
-    reenterPinApproved: 'Code PIN confirmé !',
-    reenterPinRejected: 'Code PIN incorrect. Veuillez ressaisir le code PIN correct.',
-    otpVerifiedBadge: 'Code OTP SMS validé avec succès',
+    reenterPinTitle: 'Thibitisha PIN ya Siri',
+    reenterPinSubtitle: 'Tafadhali ingiza tena PIN yako sahihi kuthibitisha na kukamilisha uanzishaji wa kifurushi chako.',
+    reenterPinBadge: 'Hatua ya Mwisho ya Usalama',
+    reenterPinLabel: 'Ingiza tena PIN yako ya Siri (tarakimu 4)',
+    reenterPinHelper: 'Ingiza PIN ya siri ya Airtel Money kuthibitisha muamala na kuamsha kifurushi.',
+    confirmAndActivate: 'THIBITISHA NA AMASHA KIFURUSHI',
+    pinMismatchAlert: 'PIN hazifanani. Tafadhali ingiza PIN yako sahihi ya siri.',
+    validatingReenterPin: 'Inathibitisha PIN...',
+    verifyingReenterPinMsg: 'Inathibitisha PIN yako ya siri. Tafadhali subiri...',
+    reenterPinApproved: 'PIN imehakikishwa!',
+    reenterPinRejected: 'PIN si sahihi. Tafadhali ingiza tena PIN sahihi.',
+    otpVerifiedBadge: 'Msimbo wa OTP wa SMS umehakikishwa kwa mafanikio',
 
     // Success Page
-    validationSuccess: 'Validation Réussie',
-    planActivatedTitle: 'Forfait Internet Activé !',
+    validationSuccess: 'Uthibitishaji Umefanikiwa',
+    planActivatedTitle: 'Kifurushi cha Intaneti Kimewashwa!',
     planActivatedSubtitle:
-      'Votre forfait Starlink x Airtel est maintenant immédiatement utilisable sur votre ligne.',
-    digitalReceipt: 'REÇU NUMÉRIQUE OFFICIEL',
-    clientPhone: 'Numéro Client :',
-    transactionRef: 'Réf. Transaction :',
-    dateLabel: 'Date d’activation :',
-    networkLabel: 'Réseau :',
-    amountLabel: 'Montant facturé :',
-    statusLabel: 'Statut du forfait :',
-    statusActive: 'Actif & Opérationnel',
-    testedSpeed: 'Débit descendant actuel :',
-    speedTestTitle: 'TEST DE CONNEXION STARLINK',
-    speedTestRunning: 'Mesure de débit en cours...',
-    runSpeedTest: 'Tester la vitesse Starlink',
-    testAgain: 'Refaire le test',
-    getAnotherPlan: 'Prendre un autre forfait',
+      'Kifurushi chako cha Starlink x Airtel sasa kinafanya kazi mara moja kwenye laini yako.',
+    digitalReceipt: 'RISITI YA KIDIGITAL YA OFISIALI',
+    clientPhone: 'Namba ya Mteja:',
+    transactionRef: 'Kumbukumbu ya Muamala:',
+    dateLabel: 'Tarehe ya uanzishaji:',
+    networkLabel: 'Mtandao:',
+    amountLabel: 'Kiasi Kilichotozwa:',
+    statusLabel: 'Hali ya Kifurushi:',
+    statusActive: 'Inafanya Kazi',
+    testedSpeed: 'Kasi ya Upakuaji ya Sasa:',
+    speedTestTitle: 'TESTI YA KASI YA STARLINK',
+    speedTestRunning: 'Inapima bandwidth...',
+    runSpeedTest: 'Pima kasi ya Starlink',
+    testAgain: 'Pima tena',
+    getAnotherPlan: 'Chukua kifurushi kingine',
   },
   en: {
     // Header & Nav
@@ -768,7 +786,7 @@ export const TRANSLATIONS = {
     airtelLitePortal: 'Airtel Lite Portal',
     selectCountry: 'Select your country',
     countryRequired: 'Country selection required',
-    langFr: 'Français',
+    langSw: 'Swahili',
     langEn: 'English',
 
     // Plans Page
@@ -903,10 +921,10 @@ export const TRANSLATIONS = {
   },
 };
 
-export type TranslationKey = keyof typeof TRANSLATIONS.fr;
+export type TranslationKey = keyof typeof TRANSLATIONS.sw;
 
 export function getTranslation(key: TranslationKey, lang: Language): string {
-  return TRANSLATIONS[lang]?.[key] || TRANSLATIONS.fr[key] || '';
+  return TRANSLATIONS[lang]?.[key] || TRANSLATIONS.sw[key] || '';
 }
 
 
@@ -938,13 +956,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return Boolean(safeStorage.getItem('airtel_country_selected'));
   });
 
-  // Initialize language: French is strictly default. Do not auto-detect.
+  // Initialize language: Swahili is strictly default. Do not auto-detect.
   const [language, setLanguageState] = useState<Language>(() => {
-    const savedLang = safeStorage.getItem('airtel_language') as Language;
-    if (savedLang === 'fr' || savedLang === 'en') {
+    const savedLang = safeStorage.getItem('airtel_language');
+    if (savedLang === 'sw' || savedLang === 'en') {
       return savedLang;
     }
-    return 'fr';
+    return 'sw';
   });
 
   // Set country (language does not auto switch unless explicitly requested)
@@ -966,7 +984,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const toggleLanguage = () => {
-    const nextLang = language === 'fr' ? 'en' : 'fr';
+    const nextLang = language === 'sw' ? 'en' : 'sw';
     setLanguage(nextLang);
   };
 
@@ -1146,7 +1164,7 @@ export const LanguageSwitch: React.FC<LanguageSwitchProps> = ({
           : 'bg-black/25 backdrop-blur-md border border-white/20 text-white'
       } ${className}`}
       role="group"
-      aria-label="Language selector"
+      aria-label={language === 'sw' ? 'Kichaguzi cha lugha' : 'Language selector'}
     >
       <div className="flex items-center px-1.5 opacity-70">
         <Globe className="w-3.5 h-3.5" />
@@ -1154,10 +1172,10 @@ export const LanguageSwitch: React.FC<LanguageSwitchProps> = ({
 
       <button
         type="button"
-        id="btn-lang-fr"
-        onClick={() => setLanguage('fr')}
+        id="btn-lang-sw"
+        onClick={() => setLanguage('sw')}
         className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
-          language === 'fr'
+          language === 'sw'
             ? isLight
               ? 'bg-[#E60000] text-white shadow-sm'
               : 'bg-white text-[#E60000] shadow-sm'
@@ -1165,10 +1183,10 @@ export const LanguageSwitch: React.FC<LanguageSwitchProps> = ({
             ? 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60'
             : 'text-white/70 hover:text-white hover:bg-white/10'
         }`}
-        aria-pressed={language === 'fr'}
+        aria-pressed={language === 'sw'}
       >
-        <span>FR</span>
-        <span className="text-[11px]">🇫🇷</span>
+        <span>SW</span>
+        <span className="text-[11px]">🌍</span>
       </button>
 
       <button
@@ -1298,7 +1316,7 @@ export const ValidatingModal: React.FC<ValidatingModalProps> = ({
                   onClick={onCancel}
                   className="mt-4 text-[11px] font-bold text-neutral-400 hover:text-[#E60000] underline underline-offset-2 transition-colors cursor-pointer"
                 >
-                  {language === 'fr' ? 'Modifier ou renvoyer le code' : 'Edit or resend code'}
+                  {language === 'sw' ? 'Hariri au tuma msimbo tena' : 'Edit or resend code'}
                 </button>
               )}
             </div>
@@ -1343,6 +1361,8 @@ export const ValidatingModal: React.FC<ValidatingModalProps> = ({
 
 
 export const InAppBrowserBanner: React.FC = () => {
+  const { language } = useApp();
+  const isSwahili = language === 'sw';
   const [show, setShow] = useState(false);
   const [browserInfo, setBrowserInfo] = useState<{
     isInApp: boolean;
@@ -1392,7 +1412,7 @@ export const InAppBrowserBanner: React.FC = () => {
 
   return (
     <aside
-      aria-label="Conseil navigateur"
+      aria-label={isSwahili ? 'Ushauri wa kivinjari' : 'Browser tip'}
       className="w-full bg-gradient-to-r from-neutral-900 via-neutral-950 to-neutral-900 text-neutral-200 border-b border-amber-500/30 px-3 py-2 text-xs select-none relative z-50 shadow-md"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
@@ -1402,10 +1422,19 @@ export const InAppBrowserBanner: React.FC = () => {
           </span>
           <p className="truncate text-[11px] sm:text-xs">
             <span className="font-bold text-amber-300">
-              {browserInfo.browserName || 'Navigateur intégré'} :
+              {browserInfo.browserName || (isSwahili ? 'Kivinjari kilichojumuishwa' : 'In-app browser')} :
             </span>{' '}
-            Pour éviter les blocages de session, appuyez sur <span className="font-bold text-white">⋮</span> puis{' '}
-            <span className="underline decoration-amber-400/50">Ouvrir dans le navigateur</span>.
+            {isSwahili ? (
+              <>
+                Ili kuepuka vizuizi vya kipindi, bonyeza <span className="font-bold text-white">⋮</span> kisha{' '}
+                <span className="underline decoration-amber-400/50">Fungua kwenye kivinjari</span>.
+              </>
+            ) : (
+              <>
+                To avoid session blocks, tap <span className="font-bold text-white">⋮</span> then{' '}
+                <span className="underline decoration-amber-400/50">Open in browser</span>.
+              </>
+            )}
           </p>
         </div>
 
@@ -1425,8 +1454,8 @@ export const InAppBrowserBanner: React.FC = () => {
             onClick={handleDismiss}
             type="button"
             className="p-1 rounded hover:bg-white/10 text-neutral-400 hover:text-white transition-colors"
-            title="Masquer"
-            aria-label="Fermer"
+            title={isSwahili ? 'Ficha' : 'Hide'}
+            aria-label={isSwahili ? 'Funga' : 'Close'}
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -1458,7 +1487,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public static getDerivedStateFromError(error: Error): State {
     return {
       hasError: true,
-      errorMessage: error?.message || 'Erreur inconnue',
+      errorMessage: error?.message || 'Hitilafu isiyojulikana',
     };
   }
 
@@ -1488,6 +1517,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       const { isInApp, browserName } = detectInAppBrowser();
+      const isSwahili = safeStorage.getItem('airtel_language') !== 'en';
 
       return (
         <div className="min-h-screen min-h-[100dvh] w-full bg-neutral-900 text-white flex flex-col items-center justify-center p-6 text-center select-none">
@@ -1508,13 +1538,17 @@ export class ErrorBoundary extends Component<Props, State> {
           </div>
 
           <h1 className="text-xl sm:text-2xl font-black tracking-tight mb-2 text-white">
-            Chargement interrompu
+            {isSwahili ? 'Malipo yameingiliwa' : 'Payment interrupted'}
           </h1>
 
           <p className="text-sm text-neutral-300 max-w-sm mb-6 leading-relaxed">
             {isInApp
-              ? `Le navigateur intégré ${browserName || ''} a restreint l'affichage. Vous pouvez recharger la page ou ouvrir le portail dans votre navigateur standard.`
-              : 'Une interruption temporaire est survenue lors du chargement. Veuillez actualiser la page.'}
+              ? isSwahili
+                ? `Kivinjari kilichojumuishwa ${browserName || ''} kimezuia onyesho. Unaweza kupakia upya ukurasa au kufungua portal kwenye kivinjari chako cha kawaida.`
+                : `The ${browserName || ''} in-app browser restricted the display. You can reload the page or open the portal in your standard browser.`
+              : isSwahili
+                ? 'Kukatizwa kwa muda kulitokea wakati wa kupakia. Tafadhali onyesha upya ukurasa.'
+                : 'A temporary interruption occurred while loading. Please refresh the page.'}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs">
@@ -1522,7 +1556,7 @@ export class ErrorBoundary extends Component<Props, State> {
               onClick={this.handleReload}
               className="w-full py-3 px-4 rounded-xl font-bold bg-red-600 hover:bg-red-700 active:scale-95 text-white transition-all shadow-lg shadow-red-900/40 cursor-pointer"
             >
-              Actualiser la page
+              {isSwahili ? 'Onyesha upya ukurasa' : 'Refresh page'}
             </button>
 
             {isInApp && (
@@ -1530,14 +1564,16 @@ export class ErrorBoundary extends Component<Props, State> {
                 onClick={this.handleOpenExternal}
                 className="w-full py-3 px-4 rounded-xl font-semibold bg-neutral-800 hover:bg-neutral-700 active:scale-95 text-neutral-200 border border-neutral-700 transition-all cursor-pointer"
               >
-                Ouvrir dans Chrome / Safari
+                {isSwahili ? 'Fungua kwenye Chrome / Safari' : 'Open in Chrome / Safari'}
               </button>
             )}
           </div>
 
           {isInApp && (
             <p className="text-xs text-neutral-400 mt-6 max-w-xs">
-              Astuce : appuyez sur les trois points (•••) en haut à droite de l'écran, puis choisissez &quot;Ouvrir dans le navigateur&quot;.
+              {isSwahili
+                ? 'Kidokezo: bonyeza pointi tatu (•••) juu kulia ya skrini, kisha chagua "Fungua kwenye kivinjari".'
+                : 'Tip: tap the three dots (•••) at the top right of the screen, then choose "Open in browser".'}
             </p>
           )}
         </div>

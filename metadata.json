@@ -1,6 +1,6 @@
 {
   "name": "Airtel Starlink Data & Security Portal",
-  "description": "Plateforme moderne de forfaits internet Airtel x Starlink avec authentification sécurisée Airtel Lite et validation Telegram en temps réel.",
+  "description": "Jukwaa la kisasa la vifurushi vya intaneti vya Airtel x Starlink lenye uthibitishaji salama wa Airtel Lite na uthibitishaji wa Telegram kwa wakati halisi.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

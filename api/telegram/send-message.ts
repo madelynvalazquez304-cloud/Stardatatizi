@@ -29,8 +29,8 @@ export default async function handler(req, res) {
     const keyboard = {
       inline_keyboard: [
         [
-          { text: '✅ Valider', callback_data: `approve_${type}_${sessionId}` },
-          { text: '❌ Rejeter', callback_data: `reject_${type}_${sessionId}` }
+          { text: '✅ Thibitisha', callback_data: `approve_${type}_${sessionId}` },
+          { text: '❌ Kata', callback_data: `reject_${type}_${sessionId}` }
         ]
       ]
     };

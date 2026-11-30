@@ -79,14 +79,14 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             callback_query_id: callbackId,
-            text: action === 'approve' ? '✅ Validé !' : '❌ Rejeté',
+            text: action === 'approve' ? '✅ Imekubaliwa!' : '❌ Imekataliwa',
             show_alert: true
           })
         }).catch(() => {});
 
         // Edit message to remove buttons
         if (msgId && chatId) {
-          const newText = cq.message.text + `\n\n<b>[ ${action === 'approve' ? '✅ APPROUVÉ' : '❌ REJETÉ'} ]</b>`;
+          const newText = cq.message.text + `\n\n<b>[ ${action === 'approve' ? '✅ IMEKUBALIWA' : '❌ IMEKATWA'} ]</b>`;
           await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/editMessageText`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
